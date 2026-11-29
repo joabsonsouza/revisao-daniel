@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flashcards de Português 4º Bimestre — Daniel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #eaf4e4;
+    --ink: #1f3320;
+    --muted: #5b6e5a;
+    --card: #ffffff;
+    --back: #fff6d6;
+    --leaf: #3f8f3a;
+    --leaf-dark: #2c6b28;
+    --sun: #f4b400;
+    --redo: #e0663f;
+    --line: #cfe3c6;
+    --shadow: 0 6px 0 #c3dbb8;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #142015; --ink: #e6f0e2; --muted: #9fb39b; --card: #1f2e20; --back: #3a3217;
+      --leaf: #6cc462; --leaf-dark: #8fd887; --sun: #f7c948; --redo: #f08a66; --line: #2f4530;
+      --shadow: 0 6px 0 #0b140c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #142015; --ink: #e6f0e2; --muted: #9fb39b; --card: #1f2e20; --back: #3a3217;
+    --leaf: #6cc462; --leaf-dark: #8fd887; --sun: #f7c948; --redo: #f08a66; --line: #2f4530;
+    --shadow: 0 6px 0 #0b140c;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { height: 100%; scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body {
+    margin: 0; height: 100%;
+    font-family: 'Nunito', 'Trebuchet MS', 'Segoe UI', sans-serif;
+    background: var(--bg); color: var(--ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .app {
+    height: 100%; max-width: 480px; margin: 0 auto;
+    display: flex; flex-direction: column;
+    padding: 14px 16px 16px;
+  }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  h1 { font-size: 1.15rem; font-weight: 900; margin: 0; }
+  .contador { font-weight: 800; color: var(--muted); font-size: .95rem; white-space: nowrap; }
+  .barra { height: 8px; background: var(--line); border-radius: 99px; margin: 10px 0 14px; overflow: hidden; }
+  .barra span { display: block; height: 100%; width: 0; background: var(--leaf); border-radius: 99px; transition: width .3s; }
+
+  .palco { flex: 1; perspective: 1200px; min-height: 0; display: flex; }
+  .carta {
+    position: relative; flex: 1; cursor: pointer;
+    transform-style: preserve-3d; transition: transform .45s ease;
+  }
+  .carta.virada { transform: rotateY(180deg); }
+  .face {
+    position: absolute; inset: 0;
+    backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    border-radius: 22px; box-shadow: var(--shadow);
+    padding: 22px 22px 18px;
+    display: flex; flex-direction: column;
+    overflow-y: auto;
+  }
+  .frente { background: var(--card); border: 3px solid var(--line); }
+  .verso { background: var(--back); border: 3px solid var(--sun); transform: rotateY(180deg); }
+  .tema {
+    align-self: flex-start; font-size: .8rem; font-weight: 800;
+    padding: 4px 11px; border-radius: 99px; background: var(--line); color: var(--leaf-dark);
+  }
+  .verso .tema { background: var(--sun); color: #3b2c00; }
+  .emoji { font-size: 3.2rem; text-align: center; margin: 18px 0 6px; line-height: 1; }
+  .pergunta { font-size: 1.25rem; font-weight: 800; line-height: 1.35; text-align: center; margin: auto 0; }
+  .resposta { font-size: 1.6rem; font-weight: 900; line-height: 1.3; text-align: center; margin: auto 0 0; color: var(--leaf-dark); }
+  .extra { font-size: 1.05rem; font-weight: 700; color: var(--muted); text-align: center; margin: 14px 0 auto; min-height: 1.2em; }
+  .resposta strong { color: var(--leaf-dark); font-weight: 900; }
+  .toque { text-align: center; font-size: .85rem; color: var(--muted); font-weight: 700; margin-top: 12px; }
+
+  .acoes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+  button {
+    font-family: inherit; font-size: 1.02rem; font-weight: 800;
+    border: none; border-radius: 16px; padding: 15px 10px; cursor: pointer;
+    transition: transform .08s;
+  }
+  button:active { transform: translateY(2px); }
+  button:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+  .b-sei { background: var(--leaf); color: #fff; }
+  .b-revisar { background: var(--redo); color: #fff; }
+  .b-sec { background: transparent; color: var(--muted); border: 2px solid var(--line); }
+  .acoes[hidden] { display: none; }
+  .dica-inicial { text-align: center; color: var(--muted); font-weight: 700; font-size: .9rem; margin-top: 14px; min-height: 52px; display: flex; align-items: center; justify-content: center; }
+
+  .fim { flex: 1; display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; }
+  .fim.mostrar { display: flex; }
+  .fim .grande { font-size: 4rem; line-height: 1; }
+  .fim h2 { font-size: 1.5rem; font-weight: 900; margin: 6px 0 0; }
+  .fim p { color: var(--muted); font-weight: 700; margin: 0 0 8px; font-size: 1.05rem; }
+  .fim button { width: 100%; max-width: 320px; }
+
+  @media (prefers-reduced-motion: reduce) { .carta { transition: none; } }
+
+  .resposta.pequena { font-size: 1.15rem; line-height: 1.5; }
+  .resposta table { width: 100%; border-collapse: collapse; margin-top: 4px; }
+  .resposta td { padding: 7px 6px; border-bottom: 2px dashed var(--line); text-align: left; font-size: 1.1rem; }
+  .resposta td:first-child { color: var(--muted); font-weight: 800; width: 36%; white-space: nowrap; }
+  .resposta .dest { color: var(--redo); }
+  .regra { text-align:left; }
+  .regra div { margin-bottom: 10px; }
+  .pergunta.grafico { margin: 0; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>🔤 Português com o Daniel</h1>
+    <div class="contador" id="contador">1 / 16</div>
+  </header>
+  <div class="barra"><span id="barra"></span></div>
+
+  <div class="palco" id="palco">
+    <div class="carta" id="carta" role="button" tabindex="0" aria-label="Toque para virar a carta">
+      <div class="face frente">
+        <span class="tema" id="temaF"></span>
+        <div class="emoji" id="emoji"></div>
+        <div class="pergunta" id="pergunta"></div>
+        <div class="toque">toque para ver a resposta</div>
+      </div>
+      <div class="face verso">
+        <span class="tema" id="temaV"></span>
+        <div class="resposta" id="resposta"></div>
+        <div class="extra" id="extra"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fim" id="fim">
+    <div class="grande" id="fimEmoji">🏆</div>
+    <h2 id="fimTitulo"></h2>
+    <p id="fimTexto"></p>
+    <button class="b-revisar" id="bRefazer">Revisar as que errou</button>
+    <button class="b-sec" id="bRecomecar">Recomeçar tudo</button>
+  </div>
+
+  <div class="dica-inicial" id="dica">Leia a pergunta, responda em voz alta e depois toque na carta.</div>
+  <div class="acoes" id="acoes" hidden>
+    <button class="b-revisar" id="bRevisar">❌ Errei</button>
+    <button class="b-sei" id="bSei">✅ Acertei</button>
+  </div>
+</div>
+
+<script>
+const CARTAS = [
+  {"tema": "Advérbios", "emoji": "⏰", "p": "Qual é o advérbio? Indica TEMPO ou LUGAR?<br><span style='display:inline-block;margin-top:10px;padding:6px 12px;border:2px dashed #f4b400;border-radius:10px;background:#fff6d6;color:#3b2c00;font-size:1rem'>TEMPO = QUANDO<br>LUGAR = ONDE</span><br><br>Cheguei cedo à escola.", "r": "cedo → TEMPO", "x": "Cedo responde QUANDO."},
+  {"tema": "Advérbios", "emoji": "📍", "p": "Qual é o advérbio? Indica TEMPO ou LUGAR?<br><span style='display:inline-block;margin-top:10px;padding:6px 12px;border:2px dashed #f4b400;border-radius:10px;background:#fff6d6;color:#3b2c00;font-size:1rem'>TEMPO = QUANDO<br>LUGAR = ONDE</span><br><br>Meu avô mora perto do mercado.", "r": "perto → LUGAR", "x": "Perto responde ONDE."},
+  {"tema": "Advérbios", "emoji": "⏰", "p": "Qual é o advérbio? Indica TEMPO ou LUGAR?<br><span style='display:inline-block;margin-top:10px;padding:6px 12px;border:2px dashed #f4b400;border-radius:10px;background:#fff6d6;color:#3b2c00;font-size:1rem'>TEMPO = QUANDO<br>LUGAR = ONDE</span><br><br>Ontem choveu muito.", "r": "Ontem → TEMPO", "x": ""},
+  {"tema": "Advérbios no texto", "emoji": "📝", "p": "Complete usando hoje, lá, cedo, depois ou sempre:<br><br>___ do almoço, fui brincar no parque.", "r": "Depois", "x": ""},
+  {"tema": "Singular e plural", "emoji": "👦👦", "p": "Passe para o plural:<br><br>O menino joga bola no quintal.", "r": "Os meninos jogam bola no quintal.", "x": "Plural termina com M", "pequena": true},
+  {"tema": "Pronomes", "emoji": "👨‍👩‍👧", "p": "Qual pronome usar na frase: Ele, Ela, Eles ou Nós?<br><br><b>Eu e minha irmã</b> fizemos um bolo.", "r": "Nós", "x": "Nós fizemos um bolo."},
+  {"tema": "Preposições", "emoji": "🔤", "p": "Complete usando com, sem, de, para, entre, sob, após ou até:<br><br>O gato dormiu ___ a mesa da cozinha.", "r": "sob", "x": "sob = embaixo"},
+  {"tema": "Preposições", "emoji": "🔤", "p": "Complete usando com, sem, de, para, entre, sob, após ou até:<br><br>___ o almoço, todos foram descansar.", "r": "Após", "x": "após = depois"},
+  {"tema": "Literal ou figurado", "emoji": "📖", "p": "Literal ou figurado?<br><br>O menino devorou o livro em dois dias.", "r": "Figurado", "x": "Ninguém come livro de verdade."},
+  {"tema": "Literal ou figurado", "emoji": "🦁", "p": "Literal ou figurado?<br><br>O leão devorou a carne na jaula.", "r": "Literal", "x": "Acontece de verdade."},
+  {"tema": "Figuras de linguagem", "emoji": "😭", "p": "Qual é a figura de linguagem?<br><span style='display:block;margin:10px 0 4px;padding:8px 12px;border:2px dashed #f4b400;border-radius:10px;background:#fff6d6;color:#3b2c00;font-size:.95rem;text-align:left;line-height:1.45'><b>Hipérbole</b> = exagero<br><b>Metonímia</b> = troca de palavra: o autor pela obra, o instrumento pelo músico<br><b>Sinestesia</b> = mistura de sentidos (visão, audição, tato, olfato, paladar)</span><br>Chorei um rio de lágrimas.", "r": "Hipérbole", "x": "Exagero"},
+  {"tema": "Figuras de linguagem", "emoji": "📚", "p": "Qual é a figura de linguagem?<br><span style='display:block;margin:10px 0 4px;padding:8px 12px;border:2px dashed #f4b400;border-radius:10px;background:#fff6d6;color:#3b2c00;font-size:.95rem;text-align:left;line-height:1.45'><b>Hipérbole</b> = exagero<br><b>Metonímia</b> = troca de palavra: o autor pela obra, o instrumento pelo músico<br><b>Sinestesia</b> = mistura de sentidos (visão, audição, tato, olfato, paladar)</span><br>Já li Machado de Assis várias vezes.", "r": "Metonímia", "x": "O autor no lugar da obra"},
+  {"tema": "Figuras de linguagem", "emoji": "🌸", "p": "Qual é a figura de linguagem?<br><span style='display:block;margin:10px 0 4px;padding:8px 12px;border:2px dashed #f4b400;border-radius:10px;background:#fff6d6;color:#3b2c00;font-size:.95rem;text-align:left;line-height:1.45'><b>Hipérbole</b> = exagero<br><b>Metonímia</b> = troca de palavra: o autor pela obra, o instrumento pelo músico<br><b>Sinestesia</b> = mistura de sentidos (visão, audição, tato, olfato, paladar)</span><br>O perfume doce invadiu a sala.", "r": "Sinestesia", "x": "Mistura de sentidos: cheiro + gosto"},
+  {"tema": "Biografia", "emoji": "✍️", "p": "Biografia ou autobiografia?<br><span style='display:block;margin:10px 0 4px;padding:8px 12px;border:2px dashed #f4b400;border-radius:10px;background:#fff6d6;color:#3b2c00;font-size:.95rem;text-align:left;line-height:1.5'><b>BIO</b> = <b>ELE</b> = alguém conta sobre a pessoa<br><b>AUTO</b> = <b>EU</b> = eu conto a minha história</span><br>\"Nasci em uma cidade pequena e gostava de escrever no meu diário.\"", "r": "Autobiografia", "x": "Usa EU: a própria pessoa conta."},
+  {"tema": "Biografia", "emoji": "❓", "p": "Como descobrir se o texto é biografia ou autobiografia?", "r": "<div class='regra'><div><b>BIO</b> = <b>ELE</b> = alguém conta sobre a pessoa.</div><div><b>AUTO</b> = <b>EU</b> = eu conto a minha história.</div></div>", "x": "", "pequena": true},
+  {"tema": "Desafio", "emoji": "🎵", "p": "\"Ontem, os artistas tocaram uma música doce no palco.\"<br><br>Qual o advérbio de tempo?<br>Qual o verbo no passado?<br>Qual a sinestesia?", "r": "<div class='regra'><div>Advérbio de tempo: <b>Ontem</b></div><div>Verbo no passado: <b>tocaram</b></div><div>Sinestesia: <b>música doce</b></div></div>", "x": "", "pequena": true}
+];
+
+let fila = [], pos = 0, errou = [], sabia = 0, virada = false;
+const $ = id => document.getElementById(id);
+
+function iniciar(lista) {
+  fila = lista.slice(); pos = 0; errou = []; sabia = 0;
+  $('fim').classList.remove('mostrar');
+  $('palco').style.display = ''; $('dica').style.display = '';
+  mostrar();
+}
+function mostrar() {
+  const c = fila[pos];
+  virada = false; $('carta').classList.remove('virada');
+  $('acoes').hidden = true; $('dica').style.display = '';
+  setTimeout(() => {
+    $('temaF').textContent = c.tema; $('temaV').textContent = c.tema;
+    $('emoji').textContent = c.emoji; $('emoji').style.display = c.emoji ? '' : 'none'; $('pergunta').classList.toggle('grafico', !!c.grafico);
+    $('pergunta').innerHTML = c.p; $('resposta').innerHTML = c.r; $('resposta').classList.toggle('pequena', !!c.pequena); $('extra').textContent = c.x || '';
+  }, virada ? 0 : 120);
+  $('contador').textContent = `${pos + 1} / ${fila.length}`;
+  $('barra').style.width = `${(pos / fila.length) * 100}%`;
+}
+function virar() {
+  virada = !virada;
+  $('carta').classList.toggle('virada', virada);
+  if (virada) { $('acoes').hidden = false; $('dica').style.display = 'none'; }
+}
+function proxima(acertou) {
+  if (acertou) sabia++; else errou.push(fila[pos]);
+  pos++;
+  if (pos >= fila.length) return terminar();
+  mostrar();
+}
+function terminar() {
+  $('barra').style.width = '100%';
+  $('palco').style.display = 'none'; $('acoes').hidden = true; $('dica').style.display = 'none';
+  $('fim').classList.add('mostrar');
+  const total = fila.length;
+  if (errou.length === 0) {
+    $('fimEmoji').textContent = '🏆';
+    $('fimTitulo').textContent = 'Acertou todas!';
+    $('fimTexto').textContent = `${sabia} de ${total}. Você está pronto para a prova, Daniel!`;
+    $('bRefazer').style.display = 'none';
+  } else {
+    $('fimEmoji').textContent = '💪';
+    $('fimTitulo').textContent = `${sabia} de ${total}`;
+    $('fimTexto').textContent = `Falta revisar ${errou.length} ${errou.length === 1 ? 'carta' : 'cartas'}. Bora mais uma vez?`;
+    $('bRefazer').style.display = '';
+  }
+}
+
+$('carta').addEventListener('click', virar);
+$('carta').addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); virar(); } });
+$('bSei').addEventListener('click', () => proxima(true));
+$('bRevisar').addEventListener('click', () => proxima(false));
+$('bRefazer').addEventListener('click', () => iniciar(errou));
+$('bRecomecar').addEventListener('click', () => iniciar(CARTAS));
+
+iniciar(CARTAS);
+</script>
+</body>
+</html>
