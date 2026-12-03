@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Flashcards de História 4º Bimestre — Daniel</title>
+<title>Flashcards de Ciências 4º Bimestre — Daniel</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
@@ -119,8 +119,8 @@
 <body>
 <div class="app">
   <header>
-    <h1>📜 História com o Daniel</h1>
-    <div class="contador" id="contador">1 / 11</div>
+    <h1>🔬 Ciências com o Daniel</h1>
+    <div class="contador" id="contador">1 / 15</div>
   </header>
   <div class="barra"><span id="barra"></span></div>
 
@@ -157,17 +157,117 @@
 
 <script>
 const CARTAS = [
-  {"tema": "Artesanal", "emoji": "✋", "p": "Na produção artesanal, como o artesão faz o produto?<span style='display:block;margin:10px 0 4px;padding:8px 12px;border:2px dashed #f4b400;border-radius:10px;background:#fff6d6;color:#3b2c00;font-size:1rem;line-height:1.5'>✋ <b>ARTE - SANAL</b></span>", "r": "Com as próprias mãos, do começo ao fim, usando ferramentas simples.", "x": "Cada peça é única.", "pequena": true},
-  {"tema": "Industrial", "emoji": "🏭", "p": "Na produção industrial, como o trabalho é feito?", "r": "Com máquinas, fazendo muitos produtos iguais.", "x": "", "pequena": true},
-  {"tema": "A ou I", "emoji": "👞", "p": "Artesanal ou industrial?<br><br>Um sapateiro faz um par de sapatos à mão, sob medida.<span style='display:block;margin:10px 0 4px;padding:8px 12px;border:2px dashed #f4b400;border-radius:10px;background:#fff6d6;color:#3b2c00;font-size:1rem;line-height:1.5'>✋ <b>ARTE - SANAL</b></span>", "r": "Artesanal", "x": "Feito à mão"},
-  {"tema": "A ou I", "emoji": "🍾", "p": "Artesanal ou industrial?<br><br>Milhares de garrafas iguais saem de uma máquina a cada hora.<span style='display:block;margin:10px 0 4px;padding:8px 12px;border:2px dashed #f4b400;border-radius:10px;background:#fff6d6;color:#3b2c00;font-size:1rem;line-height:1.5'>✋ <b>ARTE - SANAL</b></span>", "r": "Industrial", "x": "Máquina e muitos produtos iguais"},
-  {"tema": "Primeiras fábricas", "emoji": "⚙️", "p": "Trabalho nas primeiras fábricas da Inglaterra", "r": "<div class='regra'><div>⏰ Muitas horas trabalhando</div><div>👦 Criança trabalhando</div><div>⚠️ Era perigoso</div></div>", "x": "", "pequena": true},
-  {"tema": "Oficina e fábrica", "emoji": "❓", "p": "Verdadeiro ou falso?<br><br>As fábricas surgiram antes das oficinas dos artesãos.", "r": "FALSO", "x": "Os artesãos vieram primeiro."},
-  {"tema": "Escrita", "emoji": "📜", "p": "Quem criou cada escrita?<br><br>Cuneiforme • Hieróglifos • Alfabeto", "r": "<div class='regra'><div>🧱 <b>SU</b>mérios → <b>CU</b>neiforme &nbsp;(SU‑CU)</div><div>🏺 <b>E</b>gípcios → hieróglifos &nbsp;(desenhos)</div><div>🔤 <b>F</b>enícios → al<b>F</b>abeto &nbsp;(F‑F)</div></div>", "x": "", "pequena": true},
-  {"tema": "Imprensa", "emoji": "📖", "p": "Gutenberg e a imprensa:<br>o que mudou nos livros?", "r": "Mais rápidos e mais baratos", "x": ""},
-  {"tema": "Escrita", "emoji": "✍️", "p": "Para que serve a escrita?", "r": "Para guardar a história", "x": ""},
-  {"tema": "Comunicação", "emoji": "📻", "p": "Coloque em ordem, do mais antigo para o mais recente:<br><br>Rádio • Desenhos nas cavernas • Internet • Livros impressos<span style='display:block;margin:10px 0 4px;padding:8px 12px;border:2px dashed #f4b400;border-radius:10px;background:#fff6d6;color:#3b2c00;font-size:1rem;line-height:1.5'>🔌 Precisa de eletricidade? Então é mais recente.</span>", "r": "<div class='regra'><div>1. Desenhos nas cavernas</div><div>2. Livros impressos</div><div>3. Rádio</div><div>4. Internet</div></div>", "x": "", "pequena": true},
-  {"tema": "Rádio", "emoji": "📻", "p": "O que o rádio levava para as famílias?", "r": "Notícias e música", "x": ""}
+ {
+  "tema": "Higiene",
+  "emoji": "🧼",
+  "p": "Cite 2 atitudes de higiene que evitam passar o resfriado para os colegas.",
+  "r": "<div class='regra'><div>🧼 Lavar as mãos</div><div>💪 Cobrir a boca com o braço ao espirrar</div></div>",
+  "x": "Se eu não espalho, meus colegas não ficam doentes.",
+  "pequena": true
+ },
+ {
+  "tema": "Quem causa?",
+  "emoji": "🤧",
+  "p": "A gripe e o resfriado são causados por:<br><br>bactéria • vírus • protozoário<span style='display:block;margin:10px 0 4px;padding:8px 12px;border:2px dashed #f4b400;border-radius:10px;background:#fff6d6;color:#3b2c00;font-size:1rem;line-height:1.5'>🦷 A bactéria é a da cárie. A do espirro é outra!</span>",
+  "r": "Vírus",
+  "x": "Atchim espalha vírus 🤧"
+ },
+ {
+  "tema": "Quem causa?",
+  "emoji": "🔬",
+  "p": "Quem causa cada doença?<br><br>Gripe • Cárie • Chagas, Amebíase e Leishmaniose",
+  "r": "<div class='regra'><div>🤧 Gripe → <b>VÍRUS</b></div><div>🦷 Cárie → <b>BACTÉRIA</b></div><div>🪲 Chagas, Amebíase, Leishmaniose → <b>PROTOZOÁRIO</b></div></div>",
+  "x": "Doença de nome difícil = protozoário",
+  "pequena": true
+ },
+ {
+  "tema": "Chagas",
+  "emoji": "🪲",
+  "p": "Como a pessoa pega a doença de Chagas?<span style='display:block;margin:10px 0 4px;padding:8px 12px;border:2px dashed #f4b400;border-radius:10px;background:#fff6d6;color:#3b2c00;font-size:1rem;line-height:1.5'>🪲 Não é só a picada… o que o barbeiro deixa perto dela? 🤢</span>",
+  "r": "Pelas fezes (cocô) do barbeiro, quando a pessoa coça a picada",
+  "x": "",
+  "pequena": true
+ },
+ {
+  "tema": "Protozoários",
+  "emoji": "🦟",
+  "p": "Como se pega cada doença?<br><br>Chagas • Amebíase • Leishmaniose",
+  "r": "<div class='regra'><div>🪲 Chagas → fezes do <b>barbeiro</b></div><div>💧 <b>A</b>mebíase → <b>Á</b>gua ou alimento sujo (A‑A)</div><div>🦟 Leishmaniose → picada do <b>mosquito</b></div></div>",
+  "x": "",
+  "pequena": true
+ },
+ {
+  "tema": "Complete",
+  "emoji": "🍕",
+  "p": "As bolhinhas que aparecem na massa da pizza são de ______.<br><br><small>fermentação – bactérias – gás carbônico – decomposição</small><span style='display:block;margin:10px 0 4px;padding:8px 12px;border:2px dashed #f4b400;border-radius:10px;background:#fff6d6;color:#3b2c00;font-size:1rem;line-height:1.5'>🥤 O refrigerante também tem bolhinhas. Elas são feitas de quê?</span>",
+  "r": "Gás carbônico",
+  "x": "🫧 Bolhinha = gás"
+ },
+ {
+  "tema": "Complete",
+  "emoji": "🍌",
+  "p": "Uma banana esquecida na fruteira fica mole, escura e mofada por causa da ______.<br><br><small>fermentação – bactérias – gás carbônico – decomposição</small><span style='display:block;margin:10px 0 4px;padding:8px 12px;border:2px dashed #f4b400;border-radius:10px;background:#fff6d6;color:#3b2c00;font-size:1rem;line-height:1.5'>🍂 É o que acontece com a folha que cai no chão e vai se desmanchando até virar terra.</span>",
+  "r": "Decomposição",
+  "x": "Estragou ou mofou = decomposição"
+ },
+ {
+  "tema": "Complete",
+  "emoji": "🥛",
+  "p": "Para transformar o leite em coalhada ou iogurte, são usadas ______.<br><br><small>fermentação – bactérias – gás carbônico – decomposição</small><span style='display:block;margin:10px 0 4px;padding:8px 12px;border:2px dashed #f4b400;border-radius:10px;background:#fff6d6;color:#3b2c00;font-size:1rem;line-height:1.5'>🥛 São os mesmos \"bichinhos do bem\" que estão no iogurte.</span>",
+  "r": "Bactérias",
+  "x": "Leite → iogurte = bactérias"
+ },
+ {
+  "tema": "Complete",
+  "emoji": "🍬",
+  "p": "Quando microrganismos transformam o açúcar em outras coisas (álcool, ácido, gás), acontece a ______.<br><br><small>fermentação – bactérias – gás carbônico – decomposição</small><span style='display:block;margin:10px 0 4px;padding:8px 12px;border:2px dashed #f4b400;border-radius:10px;background:#fff6d6;color:#3b2c00;font-size:1rem;line-height:1.5'>🍞🍷🧀 É o mesmo processo do pão, do vinho e do queijo.</span>",
+  "r": "Fermentação",
+  "x": "Transformou o açúcar = fermentação"
+ },
+ {
+  "tema": "Pistas",
+  "emoji": "🔎",
+  "p": "Qual palavra combina com cada pista?<br><br>🫧 bolhinha<br>🍌 estragou / mofou<br>🥛 leite virou iogurte<br>🍬 transformou o açúcar",
+  "r": "<div class='regra'><div>🫧 Bolhinha → <b>gás carbônico</b></div><div>🍌 Estragou → <b>decomposição</b></div><div>🥛 Leite → <b>bactérias</b></div><div>🍬 Açúcar → <b>fermentação</b></div></div>",
+  "x": "",
+  "pequena": true
+ },
+ {
+  "tema": "Fermentação",
+  "emoji": "🍞",
+  "p": "O que o pão, o iogurte, o queijo e o vinho têm em comum?",
+  "r": "Fermentação feita por microrganismos",
+  "x": "Eles transformam os ingredientes em um produto novo.",
+  "pequena": true
+ },
+ {
+  "tema": "Decompositores",
+  "emoji": "🍂",
+  "p": "Verdadeiro ou falso?<br><br>Os fungos e bactérias decompositores tiram os nutrientes do solo e deixam a terra mais pobre.<span style='display:block;margin:10px 0 4px;padding:8px 12px;border:2px dashed #f4b400;border-radius:10px;background:#fff6d6;color:#3b2c00;font-size:1rem;line-height:1.5'>🌱 A folha que apodrece vira adubo para a planta.</span>",
+  "r": "FALSO",
+  "x": "Eles devolvem os nutrientes: a terra fica mais rica."
+ },
+ {
+  "tema": "Pegadinha",
+  "emoji": "🧽",
+  "p": "Verdadeiro ou falso?<br><br>Os microrganismos só existem em lugares sujos.<span style='display:block;margin:10px 0 4px;padding:8px 12px;border:2px dashed #f4b400;border-radius:10px;background:#fff6d6;color:#3b2c00;font-size:1rem;line-height:1.5'>⚠️ Frase com <b>SÓ</b>, <b>TODOS</b> ou <b>NENHUM</b>? Desconfie!</span>",
+  "r": "FALSO",
+  "x": "Estão em todo lugar: ar, água, terra e na nossa pele."
+ },
+ {
+  "tema": "Pegadinha",
+  "emoji": "🍄",
+  "p": "Verdadeiro ou falso?<br><br>Todos os fungos são venenosos e causam doenças.<span style='display:block;margin:10px 0 4px;padding:8px 12px;border:2px dashed #f4b400;border-radius:10px;background:#fff6d6;color:#3b2c00;font-size:1rem;line-height:1.5'>⚠️ Frase com <b>SÓ</b>, <b>TODOS</b> ou <b>NENHUM</b>? Desconfie!</span>",
+  "r": "FALSO",
+  "x": "O cogumelo e o fermento são fungos do bem."
+ },
+ {
+  "tema": "Pegadinha",
+  "emoji": "🥖",
+  "p": "Verdadeiro ou falso?<br><br>O fermento do pão é feito só de produtos químicos, sem nenhum ser vivo.<span style='display:block;margin:10px 0 4px;padding:8px 12px;border:2px dashed #f4b400;border-radius:10px;background:#fff6d6;color:#3b2c00;font-size:1rem;line-height:1.5'>⚠️ Frase com <b>SÓ</b>, <b>TODOS</b> ou <b>NENHUM</b>? Desconfie!</span>",
+  "r": "FALSO",
+  "x": "O fermento tem leveduras, que são fungos vivos."
+ }
 ];
 
 let fila = [], pos = 0, errou = [], sabia = 0, virada = false;
